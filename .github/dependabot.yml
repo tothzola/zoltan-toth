@@ -1,0 +1,28 @@
+# Once a month, one pull request for packages and one for workflow tools.
+# Security fixes do not wait for this schedule.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Skip versions that are less than a week old.
+    cooldown:
+      default-days: 7
+    groups:
+      packages:
+        patterns: ["*"]
+    # Large version jumps often need code changes, so do those by hand.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      workflow-tools:
+        patterns: ["*"]
